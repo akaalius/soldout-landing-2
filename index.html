@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="ru" data-lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f2efe7" />
+  <title>SoldOut — аналитика концертного бизнеса</title>
+  <meta id="meta-description" name="description" content="Продажи, маркетинг и экономика концертов в одной системе. AI помогает находить ответы, SoldOut рассчитывает показатели по бизнес-правилам." />
+  <link rel="canonical" href="https://akaalius.github.io/soldout-landing-2/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://akaalius.github.io/soldout-landing-2/" />
+  <meta id="og-title" property="og:title" content="SoldOut — аналитика концертного бизнеса" />
+  <meta id="og-description" property="og:description" content="Продажи, маркетинг и экономика концертов в одной системе. AI помогает находить ответы, SoldOut рассчитывает показатели по бизнес-правилам." />
+  <meta property="og:image" content="https://akaalius.github.io/soldout-landing-2/assets/og.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%231c2925'/%3E%3Cpath d='M8 28 16 21 21 24 32 11' fill='none' stroke='%23e35b36' stroke-width='3' stroke-linecap='square'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f2efe7;
+      --paper-deep: #e7e2d7;
+      --ink: #1c2925;
+      --ink-soft: #44524c;
+      --muted: #68736d;
+      --line: #c9c5b9;
+      --line-dark: rgba(242, 239, 231, .22);
+      --signal: #e35b36;
+      --signal-dark: #bd4024;
+      --lime: #d3dd89;
+      --night: #1c2925;
+      --display: "Newsreader", Georgia, serif;
+      --sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --max: 1240px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    button { font: inherit; }
+    button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--signal); outline-offset: 4px; }
+    .skip { position: absolute; z-index: 20; top: 8px; left: 8px; padding: 10px 14px; transform: translateY(-160%); background: var(--ink); color: var(--paper); }
+    .skip:focus { transform: none; }
+    .wrap { width: min(var(--max), calc(100% - 64px)); margin-inline: auto; }
+    .mono { font-family: var(--mono); text-transform: uppercase; letter-spacing: .095em; }
+    .lang-en { display: none !important; }
+    html[data-lang="en"] .lang-ru { display: none !important; }
+    html[data-lang="en"] .lang-en { display: revert !important; }
+
+    .topline { border-bottom: 1px solid var(--line); }
+    .topline-inner { min-height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--muted); font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .topline-inner span:last-child { color: var(--signal-dark); }
+    .header { border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 19px; font-weight: 600; letter-spacing: -.06em; }
+    .brand-mark { width: 28px; height: 28px; }
+    .brand-dot { color: var(--signal); }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); margin-left: auto; }
+    .nav-links a { color: var(--ink-soft); text-decoration: none; font-size: 13px; }
+    .nav-links a:hover { color: var(--signal-dark); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .language { display: flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
+    .language button { border: 0; border-radius: 999px; padding: 6px 8px; background: transparent; color: var(--muted); cursor: pointer; font: 10px var(--mono); }
+    .language button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+    .button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid var(--ink); padding: 0 17px; background: var(--ink); color: var(--paper); text-decoration: none; font-size: 13px; font-weight: 600; transition: background .18s ease, color .18s ease, transform .18s ease; }
+    .button:hover { background: var(--signal); border-color: var(--signal); color: #fffaf3; transform: translateY(-1px); }
+    .button-light { background: transparent; color: var(--ink); }
+    .button-light:hover { color: #fffaf3; }
+    .button svg { width: 15px; height: 15px; }
+
+    .hero { padding: clamp(48px, 7vw, 86px) 0 72px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(430px, .87fr); align-items: center; gap: clamp(36px, 6vw, 82px); }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 24px; color: var(--signal-dark); font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow::before { width: 26px; height: 1px; content: ""; background: var(--signal); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 720px; margin-bottom: 24px; font: 500 clamp(54px, 6.3vw, 84px)/.98 var(--display); letter-spacing: -.045em; }
+    h1 em { color: var(--signal-dark); font-style: normal; }
+    .hero-copy { max-width: 580px; color: var(--ink-soft); font-size: 17px; line-height: 1.65; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; }
+    .source-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 32px; color: var(--muted); font: 10px var(--mono); letter-spacing: .045em; text-transform: uppercase; }
+    .source-line span { padding: 6px 8px; border: 1px solid var(--line); background: rgba(255,255,255,.25); }
+    .source-line .source-label { padding-left: 0; border: 0; background: transparent; }
+
+    .demo { position: relative; overflow: hidden; border: 1px solid #263630; background: var(--night); color: var(--paper); box-shadow: 12px 12px 0 var(--paper-deep); }
+    .demo::before { position: absolute; top: 0; bottom: 0; left: 24px; width: 1px; content: ""; background: var(--line-dark); }
+    .demo-head { display: flex; justify-content: space-between; gap: 16px; padding: 20px 24px 18px 42px; border-bottom: 1px solid var(--line-dark); }
+    .demo-head p { margin: 0; }
+    .demo-label { color: var(--lime); font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .demo-period { margin-top: 7px !important; color: #a8b1aa; font: 10px var(--mono); }
+    .demo-stamp { align-self: flex-start; padding: 6px 8px; border: 1px solid rgba(211,221,137,.58); color: var(--lime); font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+    .demo-body { padding: 22px 24px 20px 42px; }
+    .demo-question { display: flex; align-items: flex-start; gap: 10px; color: #dfe3d8; font-size: 13px; line-height: 1.45; }
+    .demo-question strong { color: var(--lime); font: 10px var(--mono); letter-spacing: .08em; white-space: nowrap; }
+    .demo-rule { height: 1px; margin: 20px 0; background: var(--line-dark); }
+    .demo-main { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 16px; }
+    .demo-main-label, .metric-label { color: #a8b1aa; font: 9px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .demo-number { display: block; margin-top: 8px; color: #fffaf3; font: 500 clamp(37px, 4vw, 53px)/1 var(--display); letter-spacing: -.04em; }
+    .demo-badge { padding: 10px 12px; border-left: 2px solid var(--signal); background: rgba(227,91,54,.09); }
+    .demo-badge .metric-label { display: block; }
+    .demo-badge strong { display: block; margin-top: 4px; color: #ffd2be; font: 500 26px var(--display); }
+    .demo-bars { height: 88px; display: flex; align-items: end; gap: 7px; padding: 0 1px; border-bottom: 1px solid var(--line-dark); }
+    .demo-bars span { flex: 1; min-width: 8px; background: #7e9b86; }
+    .demo-bars span:nth-child(3n) { background: var(--signal); }
+    .demo-bars span:nth-child(2n) { opacity: .7; }
+    .demo-legend { display: flex; justify-content: space-between; gap: 10px; margin-top: 9px; color: #a8b1aa; font: 9px var(--mono); text-transform: uppercase; }
+    .demo-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+    .demo-metric { padding: 12px 0 0; border-top: 1px solid var(--line-dark); }
+    .demo-metric strong { display: block; margin-top: 5px; font: 500 19px var(--display); }
+    .demo-foot { padding: 13px 24px 15px 42px; border-top: 1px solid var(--line-dark); color: #c0c8bf; font-size: 10px; line-height: 1.5; }
+    .demo-foot b { color: var(--lime); font-weight: 500; }
+
+    .ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper-deep); }
+    .ticker-inner { min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 18px; color: var(--ink-soft); font: 10px var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+    .ticker-inner span { display: inline-flex; align-items: center; gap: 10px; }
+    .ticker-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); }
+
+    .section { padding: clamp(64px, 9vw, 112px) 0; }
+    .section-head { display: grid; grid-template-columns: minmax(180px, .55fr) minmax(0, 1.45fr); gap: 32px; align-items: start; margin-bottom: 40px; }
+    .section-id { margin: 8px 0 0; color: var(--signal-dark); font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    h2 { max-width: 760px; margin-bottom: 0; font: 500 clamp(39px, 4.7vw, 62px)/1.02 var(--display); letter-spacing: -.035em; }
+    .section-intro { max-width: 680px; margin: 18px 0 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+
+    .logic { padding: clamp(36px, 5vw, 62px); background: var(--night); color: var(--paper); }
+    .logic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 38px; border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
+    .logic-step { position: relative; min-height: 168px; padding: 25px 24px 27px 0; }
+    .logic-step + .logic-step { padding-left: 24px; border-left: 1px solid var(--line-dark); }
+    .logic-step-number { display: block; margin-bottom: 22px; color: var(--lime); font: 10px var(--mono); letter-spacing: .11em; }
+    .logic-step h3 { margin-bottom: 8px; color: #fffaf3; font: 500 22px var(--display); }
+    .logic-step p { max-width: 260px; margin-bottom: 0; color: #b6c0b7; font-size: 12px; line-height: 1.6; }
+    .logic-note { display: flex; align-items: flex-start; gap: 12px; margin: 23px 0 0; color: #c8d2c8; font-size: 11px; line-height: 1.6; }
+    .logic-note b { color: var(--lime); font: 10px var(--mono); text-transform: uppercase; white-space: nowrap; }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .feature { min-height: 244px; padding: 24px 26px 26px 0; }
+    .feature + .feature { padding-left: 26px; border-left: 1px solid var(--line); }
+    .feature-kicker { color: var(--signal-dark); font: 10px var(--mono); letter-spacing: .11em; text-transform: uppercase; }
+    .feature h3 { max-width: 300px; margin: 35px 0 10px; font: 500 29px/1.05 var(--display); letter-spacing: -.025em; }
+    .feature p { max-width: 340px; margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .feature-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; color: var(--ink); font: 10px var(--mono); text-decoration: none; text-transform: uppercase; }
+    .feature-link:hover { color: var(--signal-dark); }
+
+    .romi-split { display: grid; grid-template-columns: .9fr 1.1fr; border: 1px solid var(--line); }
+    .romi-explain { padding: clamp(28px, 4vw, 46px); background: var(--paper-deep); }
+    .romi-explain h3 { margin: 18px 0 12px; font: 500 32px/1.05 var(--display); }
+    .romi-explain p { max-width: 440px; margin-bottom: 0; color: var(--ink-soft); font-size: 13px; line-height: 1.7; }
+    .formula { display: block; margin-top: 22px; padding-top: 15px; border-top: 1px solid var(--line); color: var(--ink); font: 11px/1.6 var(--mono); }
+    .romi-note { padding: clamp(28px, 4vw, 46px); background: var(--paper); }
+    .romi-note h3 { margin: 17px 0 12px; font: 500 27px/1.08 var(--display); }
+    .romi-note p { max-width: 480px; margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .comparison { margin-top: 22px; border-top: 1px solid var(--line); }
+    .comparison-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 11px; }
+    .comparison-row strong { font-weight: 600; }
+    .comparison-row span:last-child { color: var(--muted); }
+
+    .channels { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+    .channel { display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 23px 24px 23px 0; border-bottom: 1px solid var(--line); }
+    .channel:nth-child(even) { padding-left: 24px; border-left: 1px solid var(--line); }
+    .channel-icon { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); color: var(--signal-dark); font: 10px var(--mono); }
+    .channel h3 { margin: 1px 0 6px; font: 600 14px var(--sans); }
+    .channel p { max-width: 470px; margin-bottom: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .source-foot { margin: 16px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+
+    .roles { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .role { min-height: 168px; padding: 21px 19px 24px 0; }
+    .role + .role { padding-left: 19px; border-left: 1px solid var(--line); }
+    .role h3 { margin: 0 0 23px; color: var(--signal-dark); font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .role p { max-width: 220px; margin: 0; font: 500 21px/1.15 var(--display); }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); counter-reset: steps; border-top: 1px solid var(--line); }
+    .step { min-height: 170px; padding: 22px 24px 0 0; counter-increment: steps; }
+    .step + .step { padding-left: 24px; border-left: 1px solid var(--line); }
+    .step::before { content: "0" counter(steps); color: var(--signal-dark); font: 10px var(--mono); letter-spacing: .12em; }
+    .step h3 { margin: 20px 0 8px; font: 500 25px var(--display); }
+    .step p { max-width: 320px; margin-bottom: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+
+    .faq { border-top: 1px solid var(--line); }
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq summary { position: relative; display: flex; justify-content: space-between; gap: 24px; padding: 20px 0; cursor: pointer; list-style: none; font: 500 21px var(--display); }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--signal-dark); font: 20px var(--mono); }
+    .faq details[open] summary::after { content: "−"; }
+    .faq details p { max-width: 780px; padding: 0 40px 20px 0; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+    .cta { padding: clamp(48px, 7vw, 82px) 0; background: var(--signal); color: #fffaf3; }
+    .cta-grid { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 30px; }
+    .cta .section-id { color: rgba(255,250,243,.74); }
+    .cta h2 { max-width: 760px; margin: 15px 0 14px; }
+    .cta p { max-width: 650px; margin-bottom: 0; color: rgba(255,250,243,.86); font-size: 14px; line-height: 1.6; }
+    .cta .button { border-color: #fffaf3; background: #fffaf3; color: var(--ink); white-space: nowrap; }
+    .cta .button:hover { border-color: var(--ink); background: var(--ink); color: #fffaf3; }
+    footer { padding: 24px 0; background: var(--ink); color: var(--paper); }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-note { margin: 0; color: #aab4ab; font: 10px var(--mono); letter-spacing: .04em; }
+    .footer-contact { display: flex; gap: 20px; font-size: 12px; }
+    .footer-contact a { text-decoration: none; }
+    .footer-contact a:hover { color: var(--lime); }
+
+    @media (max-width: 1000px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-copy { max-width: 680px; }
+      .demo { max-width: 680px; }
+      .nav-links { gap: 16px; }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: min(var(--max), calc(100% - 36px)); }
+      .topline-inner { min-height: 30px; font-size: 8px; }
+      .nav { min-height: 65px; gap: 12px; }
+      .brand { font-size: 17px; }
+      .nav-links { display: none; }
+      .nav-actions { gap: 7px; }
+      .nav .button { min-height: 38px; padding-inline: 11px; font-size: 11px; }
+      .hero { padding: 46px 0 48px; }
+      .hero-grid { gap: 39px; }
+      .eyebrow { margin-bottom: 18px; font-size: 9px; }
+      h1 { max-width: 580px; font-size: clamp(47px, 12vw, 69px); }
+      .hero-copy { font-size: 15px; }
+      .hero-actions { gap: 9px; }
+      .hero-actions .button { flex: 1 1 175px; }
+      .source-line { margin-top: 23px; }
+      .demo { box-shadow: 6px 6px 0 var(--paper-deep); }
+      .demo-head { padding-right: 14px; }
+      .demo-body { padding-right: 15px; }
+      .demo-foot { padding-right: 14px; }
+      .demo-stamp { font-size: 8px; }
+      .ticker-inner { min-height: auto; flex-wrap: wrap; justify-content: flex-start; padding-block: 13px; font-size: 8px; }
+      .ticker-inner span { flex: 0 0 calc(50% - 10px); }
+      .section { padding: 65px 0; }
+      .section-head { grid-template-columns: 1fr; gap: 14px; margin-bottom: 28px; }
+      .section-id { margin-top: 0; }
+      .section-intro { margin-top: 12px; }
+      .logic { padding: 28px 20px; }
+      .logic-grid { grid-template-columns: 1fr; margin-top: 25px; }
+      .logic-step, .logic-step + .logic-step { min-height: auto; padding: 19px 0; border-left: 0; }
+      .logic-step + .logic-step { border-top: 1px solid var(--line-dark); }
+      .logic-step-number { margin-bottom: 12px; }
+      .logic-step p { max-width: none; }
+      .logic-note { flex-direction: column; gap: 6px; }
+      .features { grid-template-columns: 1fr; }
+      .feature, .feature + .feature { min-height: auto; padding: 20px 0 24px; border-left: 0; }
+      .feature + .feature { border-top: 1px solid var(--line); }
+      .feature h3 { margin-top: 20px; }
+      .romi-split { grid-template-columns: 1fr; }
+      .channels { grid-template-columns: 1fr; }
+      .channel, .channel:nth-child(even) { padding: 18px 0; border-left: 0; }
+      .channel:nth-child(even) { border-top: 0; }
+      .roles { grid-template-columns: 1fr 1fr; }
+      .role { min-height: 142px; padding: 18px 13px 18px 0; }
+      .role + .role { padding-left: 13px; }
+      .role:nth-child(3) { border-left: 0; }
+      .role:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .role p { font-size: 19px; }
+      .steps { grid-template-columns: 1fr; }
+      .step, .step + .step { min-height: auto; padding: 18px 0 21px; border-left: 0; }
+      .step + .step { border-top: 1px solid var(--line); }
+      .step h3 { margin: 13px 0 7px; }
+      .cta-grid { grid-template-columns: 1fr; align-items: start; gap: 22px; }
+      .cta .button { justify-self: start; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+      .footer-contact { flex-wrap: wrap; }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: calc(100% - 28px); }
+      .topline-inner span:last-child { display: none; }
+      .nav .button { max-width: 142px; line-height: 1.15; text-align: center; }
+      .language button { padding: 6px; }
+      .demo-head { padding-left: 36px; }
+      .demo-body { padding-left: 36px; }
+      .demo-foot { padding-left: 36px; }
+      .demo::before { left: 20px; }
+      .demo-main { grid-template-columns: 1fr; align-items: start; }
+      .demo-badge { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      .demo-badge strong { margin-top: 0; }
+      .demo-metrics { gap: 10px; }
+      .demo-metric strong { font-size: 17px; }
+      .comparison-row { grid-template-columns: 1.1fr .9fr; font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main"><span class="lang-ru">Перейти к содержанию</span><span class="lang-en">Skip to content</span></a>
+  <div class="topline">
+    <div class="wrap topline-inner">
+      <span class="lang-ru">Аналитическая платформа для концертного бизнеса</span><span class="lang-en">An intelligence platform for live events</span>
+      <span class="lang-ru">Продажи · маркетинг · экономика</span><span class="lang-en">Sales · marketing · event economics</span>
+    </div>
+  </div>
+  <header class="header">
+    <nav class="wrap nav" aria-label="Основная навигация">
+      <a class="brand" href="#top" aria-label="SoldOut home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 23.5 11 17l5 3.2L27 8" stroke="#1c2925" stroke-width="2.2" stroke-linecap="square"/><circle cx="27" cy="8" r="3" fill="#e35b36"/><path d="M4 28h23" stroke="#1c2925" stroke-width="1.2" opacity=".45"/></svg>
+        <span>soldout<span class="brand-dot">.ai</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#method"><span class="lang-ru">Как работает</span><span class="lang-en">How it works</span></a>
+        <a href="#capabilities"><span class="lang-ru">Возможности</span><span class="lang-en">Capabilities</span></a>
+        <a href="#sources"><span class="lang-ru">Источники</span><span class="lang-en">Data sources</span></a>
+      </div>
+      <div class="nav-actions">
+        <div class="language" role="group" aria-label="Язык страницы">
+          <button type="button" data-language="ru" aria-pressed="true">RU</button>
+          <button type="button" data-language="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="button" href="https://t.me/pasee2" target="_blank" rel="noopener noreferrer">
+          <span class="lang-ru">Запросить показ</span><span class="lang-en">Request a demo</span>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.4"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow"><span class="lang-ru">AI-аналитика для концертного бизнеса</span><span class="lang-en">AI intelligence for live events</span></p>
+          <h1><span class="lang-ru">Спросите про концерт.<br>Получите ответ <em>по цифрам.</em></span><span class="lang-en">Ask about the show.<br>Get an answer <em>grounded in numbers.</em></span></h1>
+          <p class="hero-copy"><span class="lang-ru">SoldOut соединяет продажи Qtickets, рекламные расходы и экономику концертов. Задайте вопрос AI или откройте нужный разрез — от темпа продаж до вклада мероприятия.</span><span class="lang-en">SoldOut brings together Qtickets sales, advertising spend and event economics. Ask the AI a question or open the right view — from sales pace to event contribution.</span></p>
+          <div class="hero-actions">
+            <a class="button" href="https://t.me/pasee2" target="_blank" rel="noopener noreferrer"><span class="lang-ru">Обсудить демонстрацию</span><span class="lang-en">Talk through a demo</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.4"/></svg></a>
+            <a class="button button-light" href="#method"><span class="lang-ru">Как считаются метрики</span><span class="lang-en">How metrics are calculated</span></a>
+          </div>
+          <div class="source-line" aria-label="Supported sources">
+            <span class="source-label"><span class="lang-ru">Источники</span><span class="lang-en">Sources</span></span>
+            <span>Qtickets</span><span>Яндекс</span><span>VK</span><span>Метрика</span><span><span class="lang-ru">Офлайн-расходы</span><span class="lang-en">Offline spend</span></span>
+          </div>
+        </div>
+
+        <aside class="demo" aria-label="Демонстрационный пример, не данные клиента">
+          <div class="demo-head">
+            <div><p class="demo-label"><span class="lang-ru">Разбор маркетинга</span><span class="lang-en">Marketing overview</span></p><p class="demo-period"><span class="lang-ru">СИНТЕТИЧЕСКИЙ ПРИМЕР · НЕ ДАННЫЕ КЛИЕНТА</span><span class="lang-en">SYNTHETIC EXAMPLE · NOT CUSTOMER DATA</span></p></div>
+            <span class="demo-stamp"><span class="lang-ru">Демо</span><span class="lang-en">Demo</span></span>
+          </div>
+          <div class="demo-body">
+            <div class="demo-question"><strong>AI /</strong><span class="lang-ru">Как соотносятся общая выручка и маркетинговые расходы?</span><span class="lang-en">How does total revenue compare with marketing spend?</span></div>
+            <div class="demo-rule"></div>
+            <div class="demo-main">
+              <div><span class="demo-main-label"><span class="lang-ru">Билетная выручка</span><span class="lang-en">Ticket revenue</span></span><strong class="demo-number">₽1 379 620</strong></div>
+              <div class="demo-badge"><span class="metric-label"><span class="lang-ru">Blended ROMI</span><span class="lang-en">Blended ROMI</span></span><strong>+62%</strong></div>
+            </div>
+            <div class="demo-bars" role="img" aria-label="Условная диаграмма, не данные клиента" data-demo-bars><span style="height:42%"></span><span style="height:57%"></span><span style="height:49%"></span><span style="height:73%"></span><span style="height:61%"></span><span style="height:84%"></span><span style="height:68%"></span><span style="height:92%"></span><span style="height:76%"></span><span style="height:100%"></span><span style="height:81%"></span><span style="height:89%"></span></div>
+            <div class="demo-legend"><span><span class="lang-ru">Условный период</span><span class="lang-en">Illustrative period</span></span><span>₽</span></div>
+            <div class="demo-metrics">
+              <div class="demo-metric"><span class="metric-label"><span class="lang-ru">Общие расходы</span><span class="lang-en">Total spend</span></span><strong>₽851 497</strong></div>
+              <div class="demo-metric"><span class="metric-label"><span class="lang-ru">Выручка ÷ расходы</span><span class="lang-en">Revenue ÷ spend</span></span><strong>1,62×</strong></div>
+            </div>
+          </div>
+          <div class="demo-foot"><b><span class="lang-ru">Важно:</span><span class="lang-en">Note:</span></b> <span class="lang-ru">это общая окупаемость расходов по мероприятию, а не атрибуция продаж по каждому каналу.</span><span class="lang-en">this compares total event revenue with total spend; it does not attribute sales to each channel.</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Product scope">
+      <div class="wrap ticker-inner">
+        <span><i class="ticker-dot" aria-hidden="true"></i><span class="lang-ru">Темп продаж и прогноз</span><span class="lang-en">Sales pace and forecast</span></span>
+        <span><i class="ticker-dot" aria-hidden="true"></i><span class="lang-ru">Онлайн и офлайн-маркетинг</span><span class="lang-en">Online and offline marketing</span></span>
+        <span><i class="ticker-dot" aria-hidden="true"></i><span class="lang-ru">Финансовая модель</span><span class="lang-en">Event economics</span></span>
+        <span><i class="ticker-dot" aria-hidden="true"></i><span class="lang-ru">AI и автоматические сигналы</span><span class="lang-en">AI and alerts</span></span>
+      </div>
+    </div>
+
+    <section class="section" id="method">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-id">01 / <span class="lang-ru">Принцип работы</span><span class="lang-en">The method</span></p>
+          <div><h2><span class="lang-ru">AI находит ответ.<br>SoldOut считает метрики.</span><span class="lang-en">AI finds the answer.<br>SoldOut calculates the metrics.</span></h2><p class="section-intro"><span class="lang-ru">Модель не должна заново придумывать, что считать выручкой, заполняемостью или вкладом концерта. Для этого в системе есть единые определения и серверные расчёты.</span><span class="lang-en">The model should not invent what counts as revenue, fill rate or event contribution. SoldOut uses shared metric definitions and server-side calculations.</span></p></div>
+        </div>
+        <div class="logic">
+          <p class="demo-label"><span class="lang-ru">От источника к решению</span><span class="lang-en">From source to decision</span></p>
+          <div class="logic-grid">
+            <article class="logic-step"><span class="logic-step-number">01 / INPUT</span><h3><span class="lang-ru">Данные</span><span class="lang-en">Data</span></h3><p><span class="lang-ru">Продажи, показы, рекламные кабинеты и внесённые расходы.</span><span class="lang-en">Sales, events, ad accounts and manually entered costs.</span></p></article>
+            <article class="logic-step"><span class="logic-step-number">02 / RULES</span><h3><span class="lang-ru">Бизнес-логика</span><span class="lang-en">Business rules</span></h3><p><span class="lang-ru">Заполняемость, возвраты, распределение затрат и финансовые показатели считаются по заданным формулам.</span><span class="lang-en">Fill rate, refunds, cost allocation and financial metrics follow defined formulas.</span></p></article>
+            <article class="logic-step"><span class="logic-step-number">03 / ACTION</span><h3><span class="lang-ru">Понятный ответ</span><span class="lang-en">A useful answer</span></h3><p><span class="lang-ru">AI подбирает подходящий инструмент, объясняет результат и помогает увидеть, где требуется внимание.</span><span class="lang-en">AI selects the relevant tool, explains the result and helps identify where attention is needed.</span></p></article>
+          </div>
+          <p class="logic-note"><b><span class="lang-ru">Принцип</span><span class="lang-en">Principle</span></b><span class="lang-ru">AI работает с рассчитанными показателями, а не получает право свободно менять рекламные бюджеты или финансовые данные.</span><span class="lang-en">AI works with calculated metrics; it does not freely change ad budgets or financial records.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="capabilities">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-id">02 / <span class="lang-ru">Рабочие задачи</span><span class="lang-en">What teams do</span></p>
+          <div><h2><span class="lang-ru">Не ещё один отчёт.<br>Сигналы для действий.</span><span class="lang-en">More than a report.<br>Signals for action.</span></h2><p class="section-intro"><span class="lang-ru">Вместо каталога экранов — три вопроса, которые помогают руководителю, маркетингу и финансовой команде принимать решения.</span><span class="lang-en">Rather than a catalogue of screens, start with three questions that help leadership, marketing and finance make decisions.</span></p></div>
+        </div>
+        <div class="features">
+          <article class="feature"><span class="feature-kicker">01 / ПЛАН И ФАКТ</span><h3><span class="lang-ru">Успевает ли концерт продаваться?</span><span class="lang-en">Is the show on pace?</span></h3><p><span class="lang-ru">Сравните фактический темп с необходимым, увидьте показы в зоне риска и оцените прогноз к дате концерта.</span><span class="lang-en">Compare the current sales pace with the required pace, spot at-risk shows and review the outlook before show day.</span></p><a class="feature-link" href="#sources"><span class="lang-ru">Продажи и прогноз</span><span class="lang-en">Sales and forecast</span><span aria-hidden="true">↗</span></a></article>
+          <article class="feature"><span class="feature-kicker">02 / РАСХОДЫ</span><h3><span class="lang-ru">Куда уходит маркетинговый бюджет?</span><span class="lang-en">Where is the marketing budget going?</span></h3><p><span class="lang-ru">Сведите Директ, VK, наружку, посевы и другие внесённые расходы; отделяйте общую окупаемость от атрибуции продаж.</span><span class="lang-en">Bring together Yandex, VK, outdoor, seeding and other entered costs. Keep blended return distinct from attributed sales.</span></p><a class="feature-link" href="#romi"><span class="lang-ru">Как читать ROMI</span><span class="lang-en">How to read ROMI</span><span aria-hidden="true">↗</span></a></article>
+          <article class="feature"><span class="feature-kicker">03 / ЭКОНОМИКА</span><h3><span class="lang-ru">Какой вклад даёт каждый показ?</span><span class="lang-en">What does each show contribute?</span></h3><p><span class="lang-ru">Сопоставьте билетную выручку с маркетингом, организационными расходами и настроенными удержаниями. Это управленческая модель, а не бухгалтерский учёт.</span><span class="lang-en">Compare ticket revenue with marketing, event expenses and configured withholdings. This is a management model, not statutory accounting.</span></p><a class="feature-link" href="#sources"><span class="lang-ru">Финансовый модуль</span><span class="lang-en">Finance module</span><span aria-hidden="true">↗</span></a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="romi">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-id">03 / <span class="lang-ru">Точность терминов</span><span class="lang-en">Metric clarity</span></p>
+          <div><h2><span class="lang-ru">Один показатель —<br>не вся история.</span><span class="lang-en">One metric is<br>not the whole story.</span></h2><p class="section-intro"><span class="lang-ru">В маркетинге важно понимать не только число, но и то, как оно рассчитано.</span><span class="lang-en">In marketing, it matters how a number was calculated, not only what the number is.</span></p></div>
+        </div>
+        <div class="romi-split">
+          <article class="romi-explain">
+            <span class="feature-kicker">BLENDED / EVENT-LEVEL</span>
+            <h3><span class="lang-ru">Общая окупаемость расходов</span><span class="lang-en">Blended event return</span></h3>
+            <p><span class="lang-ru">Сравнивает всю билетную выручку мероприятия со всеми привязанными к нему расходами. Полезно для общей экономики концерта, но не доказывает, какой канал привёл покупателя.</span><span class="lang-en">Compares all ticket revenue for an event with all linked costs. Useful for the event’s overall economics, but it does not prove which channel brought a buyer.</span></p>
+            <code class="formula">(общая выручка − общие расходы) ÷ общие расходы</code>
+          </article>
+          <article class="romi-note">
+            <span class="feature-kicker">ATTRIBUTED / CHANNEL-LEVEL</span>
+            <h3><span class="lang-ru">Продажи, связанные с каналом</span><span class="lang-en">Sales attributed to a channel</span></h3>
+            <p><span class="lang-ru">Разрез по каналу опирается на доступные метки — UTM, промокоды и правила отнесения заказа. Неразмеченные продажи не превращаются автоматически в доказанный результат рекламы.</span><span class="lang-en">Channel reporting relies on available tags — UTM, promo codes and order-mapping rules. Untagged sales do not automatically become proven ad results.</span></p>
+            <div class="comparison" role="list" aria-label="Metric distinctions">
+              <div class="comparison-row" role="listitem"><strong><span class="lang-ru">Выручка мероприятия</span><span class="lang-en">Event revenue</span></strong><span><span class="lang-ru">Все оплаченные заказы</span><span class="lang-en">All paid orders</span></span></div>
+              <div class="comparison-row" role="listitem"><strong><span class="lang-ru">Расход канала</span><span class="lang-en">Channel spend</span></strong><span><span class="lang-ru">Расходы по источнику</span><span class="lang-en">Spend for that source</span></span></div>
+              <div class="comparison-row" role="listitem"><strong><span class="lang-ru">Вклад концерта</span><span class="lang-en">Event contribution</span></strong><span><span class="lang-ru">После заданных расходов</span><span class="lang-en">After configured costs</span></span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sources">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-id">04 / <span class="lang-ru">Источники и контур</span><span class="lang-en">Sources and setup</span></p>
+          <div><h2><span class="lang-ru">Сначала — ваши реальные источники.</span><span class="lang-en">Start with the sources you actually use.</span></h2><p class="section-intro"><span class="lang-ru">Сейчас платформа работает с конкретными интеграциями и настроенными каналами. Поддержку другой билетной системы нужно проверять отдельно.</span><span class="lang-en">The platform works with specific integrations and configured channels. Support for another ticketing platform needs to be assessed separately.</span></p></div>
+        </div>
+        <div class="channels">
+          <article class="channel"><span class="channel-icon" aria-hidden="true">TQ</span><div><h3>Qtickets</h3><p><span class="lang-ru">Заказы, мероприятия, показы и данные для билетной аналитики.</span><span class="lang-en">Orders, events, shows and the data used for ticket analytics.</span></p></div></article>
+          <article class="channel"><span class="channel-icon" aria-hidden="true">Я</span><div><h3><span class="lang-ru">Яндекс.Директ и Метрика</span><span class="lang-en">Yandex Direct and Metrica</span></h3><p><span class="lang-ru">Расходы рекламных кабинетов и аналитика трафика — при наличии подключённых доступов.</span><span class="lang-en">Ad account spend and traffic analytics, when the required access is connected.</span></p></div></article>
+          <article class="channel"><span class="channel-icon" aria-hidden="true">VK</span><div><h3>VK Реклама</h3><p><span class="lang-ru">Кампании, расходы и доступные данные для анализа маркетинга.</span><span class="lang-en">Campaigns, spend and available data for marketing analysis.</span></p></div></article>
+          <article class="channel"><span class="channel-icon" aria-hidden="true">OFF</span><div><h3><span class="lang-ru">Офлайн-расходы</span><span class="lang-en">Offline costs</span></h3><p><span class="lang-ru">Наружка, посевы и другие расходы, которые команда вносит и связывает с мероприятием.</span><span class="lang-en">Outdoor, seeding and other costs entered by the team and linked to an event.</span></p></div></article>
+        </div>
+        <p class="source-foot"><span class="lang-ru">Данные обновляются по механизмам и расписанию конкретного источника. Набор видимых показателей зависит от подключений и прав пользователя.</span><span class="lang-en">Data refresh follows each source’s mechanism and schedule. Available metrics depend on connected sources and user permissions.</span></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-id">05 / <span class="lang-ru">Для команды</span><span class="lang-en">For the team</span></p>
+          <div><h2><span class="lang-ru">Каждому — свой рабочий вопрос.</span><span class="lang-en">A clear question for every role.</span></h2><p class="section-intro"><span class="lang-ru">Доступ к разделам, рекламным кабинетам и данным клиентов управляется настройками и правами пользователя.</span><span class="lang-en">Access to sections, ad accounts and customer data is controlled through user permissions and settings.</span></p></div>
+        </div>
+        <div class="roles">
+          <article class="role"><h3><span class="lang-ru">Руководитель</span><span class="lang-en">Leadership</span></h3><p><span class="lang-ru">Какие концерты требуют решения сегодня?</span><span class="lang-en">Which shows need a decision today?</span></p></article>
+          <article class="role"><h3><span class="lang-ru">Маркетинг</span><span class="lang-en">Marketing</span></h3><p><span class="lang-ru">Где расход не приводит к нужной динамике?</span><span class="lang-en">Where is spend failing to move sales?</span></p></article>
+          <article class="role"><h3><span class="lang-ru">Продюсер / букинг</span><span class="lang-en">Producer / booking</span></h3><p><span class="lang-ru">Что происходит с датами, городами и конкурентами?</span><span class="lang-en">What is happening across dates, cities and competitors?</span></p></article>
+          <article class="role"><h3><span class="lang-ru">Финансы</span><span class="lang-en">Finance</span></h3><p><span class="lang-ru">Какой вклад и денежный поток у показов?</span><span class="lang-en">What are the contribution and cash flow by show?</span></p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-id">06 / <span class="lang-ru">Старт</span><span class="lang-en">Getting started</span></p>
+          <div><h2><span class="lang-ru">Внедрение начинается с состава данных.</span><span class="lang-en">Implementation starts with the data.</span></h2><p class="section-intro"><span class="lang-ru">Срок зависит от доступов, рекламных кабинетов и того, как команда учитывает расходы. Мы не обещаем одинаковое подключение за несколько минут для любой компании.</span><span class="lang-en">Timing depends on access, ad accounts and how the team records costs. We do not promise the same few-minute setup for every company.</span></p></div>
+        </div>
+        <div class="steps">
+          <article class="step"><h3><span class="lang-ru">Сверить задачу</span><span class="lang-en">Align on the question</span></h3><p><span class="lang-ru">Определить, какие концерты, показатели и решения важны вашей команде.</span><span class="lang-en">Identify the shows, metrics and decisions that matter to your team.</span></p></article>
+          <article class="step"><h3><span class="lang-ru">Проверить источники</span><span class="lang-en">Review the sources</span></h3><p><span class="lang-ru">Подтвердить доступы к Qtickets, рекламе и аналитике; договориться о вводе офлайн-расходов.</span><span class="lang-en">Confirm access to Qtickets, advertising and analytics; agree how offline costs will be entered.</span></p></article>
+          <article class="step"><h3><span class="lang-ru">Настроить показатели</span><span class="lang-en">Configure the metrics</span></h3><p><span class="lang-ru">Сверить правила расчёта, роли команды и нужные способы работы: дашборд, Telegram или MCP.</span><span class="lang-en">Review calculation rules, team permissions and the right interface: dashboard, Telegram or MCP.</span></p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-id">07 / FAQ</p>
+          <div><h2><span class="lang-ru">До первой демонстрации.</span><span class="lang-en">Before the first demo.</span></h2></div>
+        </div>
+        <div class="faq">
+          <details><summary><span class="lang-ru">Это просто AI-бот?</span><span class="lang-en">Is this just an AI bot?</span></summary><p><span class="lang-ru">Нет. В продукт входят веб-дашборд, аналитические инструменты, прогнозы и автоматические сигналы. Telegram — один из способов задавать вопросы и получать уведомления.</span><span class="lang-en">No. The product includes a web dashboard, analytics tools, forecasts and automated alerts. Telegram is one way to ask questions and receive notifications.</span></p></details>
+          <details><summary><span class="lang-ru">Вы подключите любую билетную систему?</span><span class="lang-en">Can you connect any ticketing platform?</span></summary><p><span class="lang-ru">В проверенной реализации есть интеграция с Qtickets. Поддержка другой билетной системы зависит от её API и оценивается отдельно.</span><span class="lang-en">The reviewed implementation includes Qtickets. Support for another ticketing platform depends on its API and needs a separate assessment.</span></p></details>
+          <details><summary><span class="lang-ru">AI сам считает финансовые показатели?</span><span class="lang-en">Does AI calculate the financial metrics itself?</span></summary><p><span class="lang-ru">AI выбирает инструменты и объясняет ответ. Показатели рассчитываются серверной логикой SoldOut; доступные действия ограничены правами пользователя и настройками.</span><span class="lang-en">AI selects tools and explains the result. SoldOut’s server logic calculates the metrics; available actions are limited by user permissions and configuration.</span></p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap cta-grid">
+        <div><p class="section-id">NEXT / <span class="lang-ru">Демонстрация</span><span class="lang-en">Demo</span></p><h2><span class="lang-ru">Начнём с вопроса, который важен вашей команде.</span><span class="lang-en">Start with the question your team needs answered.</span></h2><p><span class="lang-ru">Обсудим источники данных, покажем реальные сценарии и отдельно обозначим, что в демонстрации является примером.</span><span class="lang-en">We will review your data sources, show real workflows and clearly identify anything that is illustrative.</span></p></div>
+        <a class="button" href="https://t.me/pasee2" target="_blank" rel="noopener noreferrer"><span class="lang-ru">Написать в Telegram</span><span class="lang-en">Message on Telegram</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.4"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-row"><a class="brand" href="#top" aria-label="SoldOut home"><svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 23.5 11 17l5 3.2L27 8" stroke="#f2efe7" stroke-width="2.2" stroke-linecap="square"/><circle cx="27" cy="8" r="3" fill="#e35b36"/><path d="M4 28h23" stroke="#f2efe7" stroke-width="1.2" opacity=".45"/></svg><span>soldout<span class="brand-dot">.ai</span></span></a><p class="footer-note"><span class="lang-ru">Продажи. Маркетинг. Экономика концертов.</span><span class="lang-en">Sales. Marketing. Event economics.</span></p><div class="footer-contact"><a href="https://t.me/pasee2" target="_blank" rel="noopener noreferrer">Telegram</a><a href="mailto:aka.alius@gmail.com">Email</a></div></div></footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var title = {
+        ru: "SoldOut — аналитика концертного бизнеса",
+        en: "SoldOut — intelligence for live events"
+      };
+      var description = {
+        ru: "Продажи, маркетинг и экономика концертов в одной системе. AI помогает находить ответы, SoldOut рассчитывает показатели по бизнес-правилам.",
+        en: "Sales, marketing and event economics in one system. AI helps find answers; SoldOut calculates metrics using defined business rules."
+      };
+      var meta = document.getElementById("meta-description");
+      var ogTitle = document.getElementById("og-title");
+      var ogDescription = document.getElementById("og-description");
+      var demoLabel = {
+        ru: "Демонстрационный пример, не данные клиента",
+        en: "Illustrative demo, not customer data"
+      };
+      var chartLabel = {
+        ru: "Условная диаграмма, не данные клиента",
+        en: "Illustrative chart, not customer data"
+      };
+      document.querySelectorAll("[data-language]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var language = button.getAttribute("data-language");
+          root.setAttribute("lang", language);
+          root.setAttribute("data-lang", language);
+          document.title = title[language];
+          meta.setAttribute("content", description[language]);
+          ogTitle.setAttribute("content", title[language]);
+          ogDescription.setAttribute("content", description[language]);
+          document.querySelector("nav").setAttribute("aria-label", language === "ru" ? "Основная навигация" : "Main navigation");
+          document.querySelector(".language").setAttribute("aria-label", language === "ru" ? "Язык страницы" : "Page language");
+          document.querySelector(".demo").setAttribute("aria-label", demoLabel[language]);
+          document.querySelector("[data-demo-bars]").setAttribute("aria-label", chartLabel[language]);
+          document.querySelectorAll("[data-language]").forEach(function (item) {
+            item.setAttribute("aria-pressed", String(item.getAttribute("data-language") === language));
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

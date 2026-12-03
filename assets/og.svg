@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#f2efe7"/>
+  <path d="M0 104H1200M0 526H1200" stroke="#c9c5b9"/>
+  <path d="M0 0H1200V20H0z" fill="#1c2925"/>
+  <g transform="translate(72 53)">
+    <path d="M4 27 17 16 25 21 43 2" stroke="#1c2925" stroke-width="3" stroke-linecap="square"/>
+    <circle cx="43" cy="2" r="4" fill="#e35b36"/>
+    <path d="M4 35h39" stroke="#1c2925" stroke-opacity=".45" stroke-width="1.5"/>
+    <text x="58" y="29" fill="#1c2925" font-family="Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="-1.6">soldout<tspan fill="#e35b36">.ai</tspan></text>
+    <text x="935" y="25" fill="#68736d" font-family="monospace" font-size="12" letter-spacing="2">LIVE EVENT INTELLIGENCE</text>
+  </g>
+  <text x="72" y="176" fill="#bd4024" font-family="monospace" font-size="15" letter-spacing="2.4">АНАЛИТИКА КОНЦЕРТНОГО БИЗНЕСА</text>
+  <text x="70" y="280" fill="#1c2925" font-family="Georgia,serif" font-size="72" letter-spacing="-3">Спросите про концерт.</text>
+  <text x="70" y="365" fill="#1c2925" font-family="Georgia,serif" font-size="72" letter-spacing="-3">Получите ответ <tspan fill="#bd4024">по цифрам.</tspan></text>
+  <text x="72" y="430" fill="#44524c" font-family="Arial,sans-serif" font-size="23">Продажи · маркетинг · экономика мероприятий</text>
+  <g transform="translate(885 432)">
+    <rect width="243" height="54" fill="#1c2925"/>
+    <text x="22" y="34" fill="#f2efe7" font-family="monospace" font-size="14" letter-spacing="1.4">DATA → RULES → ANSWERS</text>
+  </g>
+  <g opacity=".8">
+    <path d="M72 554h760" stroke="#c9c5b9"/>
+    <text x="72" y="590" fill="#68736d" font-family="monospace" font-size="13" letter-spacing="2">QTICKETS · YANDEX · VK · METRICA</text>
+    <circle cx="1117" cy="573" r="28" fill="#d3dd89"/>
+    <path d="M1104 575h26M1119 564l11 11-11 11" stroke="#1c2925" stroke-width="2"/>
+  </g>
+</svg>
