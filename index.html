@@ -193,6 +193,10 @@
     .campaign-compare .value { text-align: right; white-space: nowrap }
     .campaign-compare .delta { color: #99501d; text-align: right; font-weight: 600; white-space: nowrap }
     .campaign-compare .delta small { display: block; margin-top: 3px; color: #99501d; font-size: .75rem; font-weight: 500 }
+    .campaign-legend { display: flex; justify-content: flex-end; gap: 14px; margin: -4px 0 8px; color: #78684f; font-size: .75rem }
+    .campaign-legend span { display: inline-flex; align-items: center; gap: 5px }
+    .campaign-legend i { width: 7px; height: 7px; border-radius: 2px; background: #d6ad70 }
+    .campaign-legend span:last-child i { background: #b8752c }
     .campaign-bars { display: grid; gap: 8px; margin-bottom: 17px }
     .campaign-bar { display: grid; grid-template-columns: 67px 1fr 46px; gap: 9px; align-items: center; font-size: .75rem; color: #705e46 }
     .campaign-pair { display: grid; gap: 4px }
@@ -504,6 +508,7 @@
           </div>
         </div>
         <div class="campaign-compare" id="campaign-compare" aria-live="polite"></div>
+        <div class="campaign-legend" aria-hidden="true"><span><i></i><span lang="ru">Неделя 1</span><span lang="en">Week 1</span></span><span><i></i><span lang="ru">Неделя 2</span><span lang="en">Week 2</span></span></div>
         <div class="campaign-bars" id="campaign-bars" aria-hidden="true"></div>
         <p class="diagnosis-insight" id="diagnosis-insight"></p>
         <p class="diagnosis-footnote"><span lang="ru">Синтетический пример. Снижение по концерту и изменение кампании — сигналы для проверки, а не доказанная причинно-следственная связь.</span><span lang="en">Illustrative data. The show-level decline and campaign change are signals to investigate, not proof of causation.</span></p>
