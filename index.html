@@ -632,11 +632,11 @@
             <text class="chart-label" x="202" y="${Math.max(14,endY-7).toFixed(1)}" text-anchor="end">${d.chartForecast}%</text></svg>`;
         }
         if (d.chart === 'romi') {
-          const cost = Math.round(values.romi / 10000), revenue = Math.round(money / 10000), unit = 145 / Math.max(revenue,cost);
+          const cost = Math.round(values.romi / 10000), revenue = Math.round(money / 10000), unit = 105 / Math.max(revenue,cost);
           return `<svg viewBox="0 0 210 100" aria-hidden="true"><path class="gridline" d="M58 25H202M58 62H202"/>
             ${label(54,27,tr('Выручка','Revenue'),'end')}${label(54,64,tr('Маркетинг','Spend'),'end')}
             <rect x="60" y="13" width="${Math.max(2,revenue*unit)}" height="18" rx="5" fill="#f1bd72" class="draw"/><rect x="60" y="50" width="${cost*unit}" height="18" rx="5" fill="#8e7657" class="draw"/>
-            <text class="chart-label" x="${Math.min(203,63+revenue*unit)}" y="26">${tr('1,38 млн','1.38m')}</text><text class="axis-label" x="${Math.min(203,63+cost*unit)}" y="63">${tr('851 тыс.','851k')}</text>
+            <text class="chart-label" x="205" y="26" text-anchor="end">${tr('1,38 млн','1.38m')}</text><text class="axis-label" x="205" y="63" text-anchor="end">${tr(format(values.romi/1000)+' тыс.','₽'+format(values.romi/1000)+'k')}</text>
             ${label(60,88,tr('ROMI концерта: +62%','Event ROMI: +62%'))}</svg>`;
         }
         const tracked = Math.round(values.attribution / sold * 100), unknown = 100-tracked;
