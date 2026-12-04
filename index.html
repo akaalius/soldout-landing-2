@@ -169,31 +169,42 @@
     .result { font-weight: 550; letter-spacing: -.045em; font-size: clamp(1.65rem,2.7vw,2.55rem); line-height: 1.15 }
     .formula { color: #5a4c3b; font-size: .9375rem; margin-top: 10px; text-wrap: pretty }
     .sheet-end { margin: 20px 0 -10px; color: #6a5944; font-size: .875rem }
-    .economics-card header { align-items: center; margin-bottom: 24px }
-    .economics-card h3 { margin-top: 3px }
-    .economics-tag { color: #8d5927; font-size: .8125rem; letter-spacing: .015em; font-weight: 550 }
-    .economics-revenue { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 13px; border-bottom: 1px solid #4d341b26 }
-    .economics-revenue span { color: #60503c }
-    .economics-revenue strong { font-size: 1.2rem; font-weight: 600; letter-spacing: -.035em; font-variant-numeric: tabular-nums }
-    .economics-flow { display: flex; width: 100%; height: 18px; margin-top: 17px; overflow: hidden; border-radius: 999px; background: #d7c3a5 }
-    .economics-flow span { display: block; min-width: 2px; transform: scaleX(0); transform-origin: left center; animation: chart-grow .85s var(--ease) both }
-    .flow-marketing { background: #bd762e }
-    .flow-production { background: #9c805c; animation-delay: .08s !important }
-    .flow-withholding { background: #725e46; animation-delay: .16s !important }
-    .flow-contribution { background: #e6b963; animation-delay: .24s !important }
-    .economics-breakdown { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin: 22px 0 24px }
-    .sheet .economics-breakdown > div { display: block; min-width: 0; padding-top: 10px }
-    .economics-breakdown dt { display: flex; align-items: center; gap: 7px; color: #60503c; font-size: .875rem; line-height: 1.35 }
-    .economics-breakdown dt i { width: 8px; height: 8px; flex: none; border-radius: 2px; background: #bd762e }
-    .economics-breakdown > div:nth-child(2) dt i { background: #9c805c }
-    .economics-breakdown > div:nth-child(3) dt i { background: #725e46 }
-    .economics-breakdown dd { margin-top: 7px; font-size: 1rem; font-weight: 600; letter-spacing: -.025em; font-variant-numeric: tabular-nums; white-space: nowrap }
-    .economics-result { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-radius: 12px; padding: 17px 19px; background: #e9d4b5 }
-    .economics-result-label { color: #544532; font-weight: 550 }
-    .economics-result small { display: block; margin-top: 3px; color: #786348; font-size: .8125rem; line-height: 1.3 }
-    .economics-result strong { color: #7e4c1f; font-size: clamp(1.55rem,2.25vw,2rem); line-height: 1; letter-spacing: -.045em; font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums }
-    .economics-insight { margin-top: 17px; padding-left: 13px; border-left: 2px solid #bd762e; color: #5b4a36; font-size: .9375rem; line-height: 1.5; text-wrap: pretty }
-    .economics-footnote { margin-top: 17px; color: #786b59; font-size: .8125rem; line-height: 1.45 }
+    .diagnosis header { align-items: center; margin-bottom: 20px }
+    .diagnosis h3 { margin-top: 3px }
+    .diagnosis-tag { color: #8d5927; font-size: .8125rem; letter-spacing: .015em; font-weight: 550 }
+    .diagnosis-question { margin-left: auto; width: fit-content; max-width: 91%; border-radius: 16px 16px 4px 16px; padding: 12px 15px; background: #e8d5b9; color: #40301e; line-height: 1.4; font-weight: 500 }
+    .diagnosis-kicker { margin: 22px 0 10px; color: #8d5927; font-size: .8125rem; font-weight: 600; letter-spacing: .035em; text-transform: uppercase }
+    .diagnosis-summary { color: #403629; line-height: 1.52; font-size: .98rem; min-height: 4.5em }
+    .diagnosis-summary strong { color: #211a12; font-weight: 650 }
+    .diagnosis-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 21px }
+    .diagnosis-metric { padding: 12px 14px; background: #ead9bf; border-radius: 10px; min-width: 0 }
+    .diagnosis-metric span { display: block; color: #725d43; font-size: .8125rem; line-height: 1.35 }
+    .diagnosis-metric strong { display: block; margin-top: 4px; font-size: clamp(1.15rem,1.8vw,1.45rem); letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: nowrap }
+    .diagnosis-metric .down { color: #99501d }
+    .campaign-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 17px; border-top: 1px solid #4d341b26 }
+    .campaign-head strong { font-weight: 600; letter-spacing: -.02em }
+    .campaign-tabs { display: flex; gap: 5px; padding: 3px; background: #e8d5b9; border-radius: 999px }
+    .campaign-tabs button { border-radius: 999px; min-height: 34px; padding: 0 12px; color: #695942; font-size: .8125rem; font-weight: 550 }
+    .campaign-tabs button[aria-pressed=true] { background: #272019; color: #f8ead2 }
+    .campaign-compare { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 8px 13px; align-items: center; padding: 16px 0 13px; font-size: .875rem; font-variant-numeric: tabular-nums }
+    .campaign-compare .head { color: #78684f; font-size: .75rem; text-align: right }
+    .campaign-compare .campaign-name { font-weight: 550; line-height: 1.3 }
+    .campaign-compare .campaign-name small { display: block; margin-top: 3px; color: #78684f; font-size: .75rem; font-weight: 400 }
+    .campaign-compare .value { text-align: right; white-space: nowrap }
+    .campaign-compare .delta { color: #99501d; text-align: right; font-weight: 600; white-space: nowrap }
+    .campaign-compare .delta small { display: block; margin-top: 3px; color: #99501d; font-size: .75rem; font-weight: 500 }
+    .campaign-bars { display: grid; gap: 8px; margin-bottom: 17px }
+    .campaign-bar { display: grid; grid-template-columns: 67px 1fr 46px; gap: 9px; align-items: center; font-size: .75rem; color: #705e46 }
+    .campaign-pair { display: grid; gap: 4px }
+    .campaign-bar-track { height: 5px; border-radius: 99px; background: #dfcbb0; overflow: hidden }
+    .campaign-bar-fill { display: block; height: 100%; width: var(--bar); background: #b8752c; border-radius: inherit; transform-origin: left; animation: chart-grow .55s var(--ease) both }
+    .campaign-bar-fill.pale { background: #d6ad70 }
+    .campaign-bar b { text-align: right; color: #3c3021; font-weight: 600 }
+    .diagnosis button:focus-visible { outline-color: #80501f }
+    .diagnosis-insight { padding: 13px 15px; border-left: 2px solid #bd762e; background: #ead9bf; border-radius: 0 10px 10px 0; color: #584733; font-size: .9rem; line-height: 1.48; min-height: 4.4em }
+    .diagnosis-footnote { margin-top: 15px; color: #786b59; font-size: .8125rem; line-height: 1.45 }
+    .diagnosis [data-streaming=true]::after { content: ""; display: inline-block; vertical-align: -.1em; width: 2px; height: 1em; margin-left: 2px; background: #a56d2c; animation: blink .7s steps(2) infinite }
+    @keyframes blink { 50% { opacity: 0 } }
     .reset { display: inline-flex; gap: 6px; align-items: center; min-height: 38px; font-weight: 500; color: #8d5927 }
     .reset:disabled { color: #6b647d; cursor: default }
     .reset .icon { width: 16px; height: 16px }
@@ -335,12 +346,11 @@
       .method .controls { margin-top: 22px; gap: 5px }
       .method .choice { padding-inline: 12px; font-size: .875rem; flex: 1 0 auto }
       .sheet { padding: 23px 20px 21px }
-      .economics-breakdown { grid-template-columns: 1fr 1fr; gap: 13px 15px; margin-block: 18px 20px }
-      .economics-breakdown dt { font-size: .8125rem }
-      .economics-breakdown dd { font-size: .9375rem }
-      .economics-result { padding: 15px 14px; gap: 8px }
-      .economics-result strong { font-size: 1.5rem }
-      .economics-insight { font-size: .875rem }
+      .campaign-compare { gap: 8px 9px; font-size: .8125rem }
+      .campaign-head { align-items: flex-start; flex-direction: column }
+      .campaign-tabs { align-self: stretch }
+      .campaign-tabs button { flex: 1 }
+      .diagnosis-metric { padding: 11px 12px }
       .tear { margin-inline: -20px }
       .sheet header { margin-bottom: 21px }
       .sheet .mark { width: 24px; height: 24px }
@@ -474,25 +484,29 @@
     </section>
     <section class="shell block split method" id="method">
       <div>
-        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#ticket"/></svg><span lang="ru">Экономика показа</span><span lang="en">Show economics</span></p>
-        <h2><span lang="ru">Сколько остаётся<br>после расходов?</span><span lang="en">What remains<br>after costs?</span></h2>
-        <p class="section-lede"><span lang="ru">SoldOuts собирает экономику конкретного показа: билетную выручку, маркетинг, орграсходы и удержания.</span><span lang="en">SoldOuts brings together the finances for a specific show: ticket revenue, marketing, production costs and deductions.</span></p>
-        <p class="section-lede"><span lang="ru">AI показывает итог и помогает увидеть, какая статья сильнее всего влияет на вклад.</span><span lang="en">AI explains the result and helps identify which cost has the biggest effect on contribution.</span></p>
+        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#signal"/></svg><span lang="ru">AI-разбор продаж</span><span lang="en">AI sales analysis</span></p>
+        <h2><span lang="ru">Что потянуло<br>продажи вниз?</span><span lang="en">What pulled<br>sales down?</span></h2>
+        <p class="section-lede"><span lang="ru">AI сравнивает недели, находит концерты с наибольшим вкладом в снижение выручки и помогает проверить рекламные кампании по этому концерту.</span><span lang="en">AI compares recent weeks, finds the shows that contributed most to the revenue drop, and helps inspect campaigns linked to that show.</span></p>
+        <p class="section-lede"><span lang="ru">Сначала — где изменились продажи. Затем — какие кампании стоит проверить. Совпадение в данных помогает найти направление, но само по себе не доказывает причину.</span><span lang="en">First, where sales changed. Then, which campaigns are worth checking. A pattern in the data points to a place to investigate; it does not prove causation.</span></p>
       </div>
-      <div class="sheet economics-card">
-        <header><div><p class="economics-tag"><span lang="ru">AI-разбор · условные данные</span><span lang="en">AI analysis · illustrative data</span></p><h3><span lang="ru">Куда уходит выручка</span><span lang="en">Where the revenue goes</span></h3></div><svg class="mark" aria-hidden="true"><use href="#sound"/></svg></header>
-        <div class="economics-revenue"><span><span lang="ru">Билетная выручка</span><span lang="en">Ticket revenue</span></span><strong>1 379 620&nbsp;₽</strong></div>
-        <div class="economics-flow" role="img" aria-label="Из выручки 1 379 620 рублей: маркетинг 851 497, орграсходы 170 000, удержания 179 351, вклад 178 772 рублей." data-en-label="Of 1,379,620 rubles in ticket revenue: 851,497 for marketing, 170,000 in production costs, 179,351 in deductions, and 178,772 contribution.">
-          <span class="flow-marketing" style="width:61.72%"></span><span class="flow-production" style="width:12.32%"></span><span class="flow-withholding" style="width:13%"></span><span class="flow-contribution" style="width:12.96%"></span>
+      <div class="sheet diagnosis">
+        <header><div><p class="diagnosis-tag"><span lang="ru">AI-разбор · условные данные</span><span lang="en">AI analysis · illustrative data</span></p><h3><span lang="ru">Почему просели продажи?</span><span lang="en">Why did sales drop?</span></h3></div><svg class="mark" aria-hidden="true"><use href="#sound"/></svg></header>
+        <div class="diagnosis-question"><span lang="ru">Почему выручка от билетов снизилась за эту неделю?</span><span lang="en">Why did ticket revenue fall this week?</span></div>
+        <p class="diagnosis-kicker"><span lang="ru">Сравнение недели к неделе</span><span lang="en">Week-over-week comparison</span></p>
+        <p class="diagnosis-summary" id="diagnosis-summary" aria-live="polite"></p>
+        <div class="diagnosis-metrics" aria-label="Сравнение выручки за две недели" data-en-label="Ticket revenue comparison across two weeks">
+          <div class="diagnosis-metric"><span><span lang="ru">Предыдущие 7 дней</span><span lang="en">Previous 7 days</span></span><strong>418&nbsp;000&nbsp;₽</strong></div>
+          <div class="diagnosis-metric"><span><span lang="ru">Последние 7 дней</span><span lang="en">Last 7 days</span></span><strong class="down">286&nbsp;000&nbsp;₽ <small>−31,6%</small></strong></div>
         </div>
-        <dl class="economics-breakdown">
-          <div><dt><i aria-hidden="true"></i><span lang="ru">Маркетинг</span><span lang="en">Marketing</span></dt><dd>−851 497&nbsp;₽</dd></div>
-          <div><dt><i aria-hidden="true"></i><span lang="ru">Орграсходы</span><span lang="en">Production costs</span></dt><dd>−170 000&nbsp;₽</dd></div>
-          <div><dt><i aria-hidden="true"></i><span lang="ru">Удержания</span><span lang="en">Deductions</span></dt><dd>−179 351&nbsp;₽</dd></div>
-        </dl>
-        <div class="economics-result"><div><div class="economics-result-label"><span lang="ru">Остаётся в бизнесе</span><span lang="en">Contribution</span></div><small><span lang="ru">13% билетной выручки</span><span lang="en">13% of ticket revenue</span></small></div><strong>≈178 772&nbsp;₽</strong></div>
-        <p class="economics-insight"><span lang="ru">Маркетинг — крупнейшая статья: около 62% выручки. После всех учтённых расходов и удержаний остаётся примерно 179 тыс. ₽.</span><span lang="en">Marketing is the largest cost at about 62% of revenue. Around ₽179k remains after the listed costs and deductions.</span></p>
-        <p class="economics-footnote"><span lang="ru">Возвраты уже исключены из билетной выручки. Вклад = выручка − маркетинг − орграсходы − удержания.</span><span lang="en">Refunded tickets are already excluded from ticket revenue. Contribution = revenue − marketing − production costs − deductions.</span></p>
+        <div class="campaign-head"><strong><span lang="ru">Кампании по концерту</span><span lang="en">Campaigns for this show</span></strong>
+          <div class="campaign-tabs" role="group" aria-label="Рекламная площадка" data-en-label="Ad platform">
+            <button type="button" data-campaign="vk" aria-pressed="true">VK</button><button type="button" data-campaign="yandex" aria-pressed="false"><span lang="ru">Директ</span><span lang="en">Direct</span></button>
+          </div>
+        </div>
+        <div class="campaign-compare" id="campaign-compare" aria-live="polite"></div>
+        <div class="campaign-bars" id="campaign-bars" aria-hidden="true"></div>
+        <p class="diagnosis-insight" id="diagnosis-insight"></p>
+        <p class="diagnosis-footnote"><span lang="ru">Синтетический пример. Снижение по концерту и изменение кампании — сигналы для проверки, а не доказанная причинно-следственная связь.</span><span lang="en">Illustrative data. The show-level decline and campaign change are signals to investigate, not proof of causation.</span></p>
       </div>
     </section>
     <section class="shell block split tools" id="capabilities">
@@ -574,6 +588,48 @@
       };
       const pct = (n, digits = 0) => format(n, digits) + '%';
       const rub = n => format(n) + ' ₽';
+      const campaignData = {
+        vk: {
+          ru: { name: 'Ретаргетинг · Москва', spend: ['42 тыс. ₽', '51 тыс. ₽', '+21%'], tickets: ['82 билета', '54 билета', '−34%'], spendBars: [82, 100], ticketBars: [100, 66], insight: 'Расход VK вырос на 21%, а оплаченных билетов стало на 34% меньше. Это повод проверить настройки и разметку кампании; связь с общим спадом продаж не доказана.' },
+          en: { name: 'Retargeting · Moscow', spend: ['₽42k', '₽51k', '+21%'], tickets: ['82 tickets', '54 tickets', '−34%'], spendBars: [82, 100], ticketBars: [100, 66], insight: 'VK spend rose 21% while paid tickets fell 34%. Check campaign settings and tracking; this does not prove the campaign caused the overall sales decline.' }
+        },
+        yandex: {
+          ru: { name: 'Поиск · Москва', spend: ['68 тыс. ₽', '61 тыс. ₽', '−10%'], tickets: ['106 билетов', '78 билетов', '−26%'], spendBars: [100, 90], ticketBars: [100, 74], insight: 'В Директе расход снизился на 10%, а оплаченных билетов — на 26%. Стоит проверить поисковые запросы и посадочную страницу; это направление для проверки, не доказанная причина спада.' },
+          en: { name: 'Search · Moscow', spend: ['₽68k', '₽61k', '−10%'], tickets: ['106 tickets', '78 tickets', '−26%'], spendBars: [100, 90], ticketBars: [100, 74], insight: 'Yandex spend fell 10%, while paid tickets fell 26%. Check search terms and the landing page; this is a lead to investigate, not proof of cause.' }
+        }
+      };
+      let diagnosisTimer;
+      function renderDiagnosis(animate = false) {
+        const platform = $('[data-campaign][aria-pressed="true"]')?.dataset.campaign || 'vk';
+        const data = campaignData[platform][language];
+        const summary = $('#diagnosis-summary');
+        const compare = $('#campaign-compare');
+        const bars = $('#campaign-bars');
+        const insight = $('#diagnosis-insight');
+        clearInterval(diagnosisTimer);
+        const summaryText = tr(
+          'Выручка за последние 7 дней ниже на 31,6%. Больше всего на снижение повлиял концерт «Северный зал»: −96 тыс. ₽ к предыдущей неделе. Теперь проверяю кампании, связанные с этим концертом.',
+          'Ticket revenue is down 31.6% over the last 7 days. The largest event-level contribution came from “North Hall”: down ₽96k week over week. Next, I’m checking campaigns linked to that show.'
+        );
+        compare.innerHTML = `<span class="head"></span><span class="head">${tr('Неделя 1','Week 1')}</span><span class="head">${tr('Неделя 2','Week 2')}</span><span class="campaign-name">${data.name}<small>${tr('расход','spend')}</small></span><span class="value">${data.spend[0]}</span><span class="delta">${data.spend[1]}<small>${data.spend[2]}</small></span><span class="campaign-name"><small>${tr('оплаченные билеты','paid tickets')}</small></span><span class="value">${data.tickets[0]}</span><span class="delta">${data.tickets[1]}<small>${data.tickets[2]}</small></span>`;
+        const pairBars = values => `<span class="campaign-pair"><span class="campaign-bar-track"><i class="campaign-bar-fill pale" style="--bar:${values[0]}%"></i></span><span class="campaign-bar-track"><i class="campaign-bar-fill" style="--bar:${values[1]}%"></i></span></span>`;
+        bars.innerHTML = `<div class="campaign-bar"><span>${tr('Расход','Spend')}</span>${pairBars(data.spendBars)}<b>${data.spend[2]}</b></div><div class="campaign-bar"><span>${tr('Билеты','Tickets')}</span>${pairBars(data.ticketBars)}<b>${data.tickets[2]}</b></div>`;
+        insight.textContent = data.insight;
+        summary.dataset.streaming = String(animate && !reduced.matches);
+        if (!animate || reduced.matches) { summary.textContent = summaryText; return; }
+        summary.textContent = '';
+        let i = 0;
+        diagnosisTimer = setInterval(() => {
+          summary.textContent = summaryText.slice(0, ++i);
+          if (i >= summaryText.length) {
+            clearInterval(diagnosisTimer);
+            summary.innerHTML = language === 'ru'
+              ? 'Выручка за последние 7 дней ниже на <strong>31,6%</strong>. Больше всего на снижение повлиял концерт <strong>«Северный зал»: −96 тыс. ₽</strong> к предыдущей неделе. Теперь проверяю кампании, связанные с этим концертом.'
+              : 'Ticket revenue is down <strong>31.6%</strong> over the last 7 days. The largest event-level contribution came from <strong>“North Hall”: down ₽96k</strong> week over week. Next, I’m checking campaigns linked to that show.';
+            summary.dataset.streaming = 'false';
+          }
+        }, 19);
+      }
       const days = n => {
         const ending = n % 10, teens = n % 100 > 10 && n % 100 < 15;
         const word = teens ? 'дней' : ending === 1 ? 'день' : ending >= 2 && ending <= 4 ? 'дня' : 'дней';
@@ -874,6 +930,7 @@
         });
         $$('[data-language]').forEach(button => button.setAttribute('aria-pressed', String(language === button.dataset.language)));
         render();
+        renderDiagnosis(false);
       }
 
       $$('[data-demo]').forEach(button => button.addEventListener('click', () => {
@@ -884,6 +941,11 @@
       $$('[data-language]').forEach(button => button.addEventListener('click', () => {
         setLanguage(button.dataset.language);
         try { localStorage.setItem('soldout-landing-2.lang', language) } catch {}
+      }));
+      $$('[data-campaign]').forEach(button => button.addEventListener('click', () => {
+        if (button.getAttribute('aria-pressed') === 'true') return;
+        $$('[data-campaign]').forEach(tab => tab.setAttribute('aria-pressed', String(tab === button)));
+        renderDiagnosis(true);
       }));
       lighting();
       try { if (localStorage.getItem('soldout-landing-2.lang') === 'en') language = 'en' } catch {}
