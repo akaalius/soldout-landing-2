@@ -169,6 +169,31 @@
     .result { font-weight: 550; letter-spacing: -.045em; font-size: clamp(1.65rem,2.7vw,2.55rem); line-height: 1.15 }
     .formula { color: #5a4c3b; font-size: .9375rem; margin-top: 10px; text-wrap: pretty }
     .sheet-end { margin: 20px 0 -10px; color: #6a5944; font-size: .875rem }
+    .economics-card header { align-items: center; margin-bottom: 24px }
+    .economics-card h3 { margin-top: 3px }
+    .economics-tag { color: #8d5927; font-size: .8125rem; letter-spacing: .015em; font-weight: 550 }
+    .economics-revenue { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 13px; border-bottom: 1px solid #4d341b26 }
+    .economics-revenue span { color: #60503c }
+    .economics-revenue strong { font-size: 1.2rem; font-weight: 600; letter-spacing: -.035em; font-variant-numeric: tabular-nums }
+    .economics-flow { display: flex; width: 100%; height: 18px; margin-top: 17px; overflow: hidden; border-radius: 999px; background: #d7c3a5 }
+    .economics-flow span { display: block; min-width: 2px; transform: scaleX(0); transform-origin: left center; animation: chart-grow .85s var(--ease) both }
+    .flow-marketing { background: #bd762e }
+    .flow-production { background: #9c805c; animation-delay: .08s !important }
+    .flow-withholding { background: #725e46; animation-delay: .16s !important }
+    .flow-contribution { background: #e6b963; animation-delay: .24s !important }
+    .economics-breakdown { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin: 22px 0 24px }
+    .sheet .economics-breakdown > div { display: block; min-width: 0; padding-top: 10px }
+    .economics-breakdown dt { display: flex; align-items: center; gap: 7px; color: #60503c; font-size: .875rem; line-height: 1.35 }
+    .economics-breakdown dt i { width: 8px; height: 8px; flex: none; border-radius: 2px; background: #bd762e }
+    .economics-breakdown > div:nth-child(2) dt i { background: #9c805c }
+    .economics-breakdown > div:nth-child(3) dt i { background: #725e46 }
+    .economics-breakdown dd { margin-top: 7px; font-size: 1rem; font-weight: 600; letter-spacing: -.025em; font-variant-numeric: tabular-nums; white-space: nowrap }
+    .economics-result { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-radius: 12px; padding: 17px 19px; background: #e9d4b5 }
+    .economics-result-label { color: #544532; font-weight: 550 }
+    .economics-result small { display: block; margin-top: 3px; color: #786348; font-size: .8125rem; line-height: 1.3 }
+    .economics-result strong { color: #7e4c1f; font-size: clamp(1.55rem,2.25vw,2rem); line-height: 1; letter-spacing: -.045em; font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums }
+    .economics-insight { margin-top: 17px; padding-left: 13px; border-left: 2px solid #bd762e; color: #5b4a36; font-size: .9375rem; line-height: 1.5; text-wrap: pretty }
+    .economics-footnote { margin-top: 17px; color: #786b59; font-size: .8125rem; line-height: 1.45 }
     .reset { display: inline-flex; gap: 6px; align-items: center; min-height: 38px; font-weight: 500; color: #8d5927 }
     .reset:disabled { color: #6b647d; cursor: default }
     .reset .icon { width: 16px; height: 16px }
@@ -310,6 +335,12 @@
       .method .controls { margin-top: 22px; gap: 5px }
       .method .choice { padding-inline: 12px; font-size: .875rem; flex: 1 0 auto }
       .sheet { padding: 23px 20px 21px }
+      .economics-breakdown { grid-template-columns: 1fr 1fr; gap: 13px 15px; margin-block: 18px 20px }
+      .economics-breakdown dt { font-size: .8125rem }
+      .economics-breakdown dd { font-size: .9375rem }
+      .economics-result { padding: 15px 14px; gap: 8px }
+      .economics-result strong { font-size: 1.5rem }
+      .economics-insight { font-size: .875rem }
       .tear { margin-inline: -20px }
       .sheet header { margin-bottom: 21px }
       .sheet .mark { width: 24px; height: 24px }
@@ -443,30 +474,25 @@
     </section>
     <section class="shell block split method" id="method">
       <div>
-        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#ticket"/></svg><span lang="ru">Как это работает</span><span lang="en">How it works</span></p>
-        <h2><span lang="ru">Откуда цифры<br>в ответе?</span><span lang="en">Where do the<br>numbers come from?</span></h2>
-        <p class="section-lede"><span lang="ru">AI подбирает инструмент под ваш вопрос. SoldOuts берёт данные из подключённых источников и считает по заданным формулам. AI объясняет результат.</span><span lang="en">AI picks a tool for your question. SoldOuts applies a defined formula to data from your connected sources. AI explains the result.</span></p>
-        <p class="section-lede"><span lang="ru">Выберите показатель и передвиньте ползунок, чтобы проверить расчёт на примере.</span><span lang="en">Pick a metric and move the slider to see how the calculation works.</span></p>
-        <div class="controls" id="romi" role="group" aria-label="Выбрать расчёт" data-en-label="Choose a calculation">
-          <button class="choice" data-demo="pace" aria-pressed="true"><span lang="ru">Темп продаж</span><span lang="en">Sales pace</span></button>
-          <button class="choice" data-demo="romi" aria-pressed="false">ROMI</button>
-          <button class="choice" data-demo="attribution" aria-pressed="false"><span lang="ru">Атрибуция</span><span lang="en">Attribution</span></button>
-        </div>
+        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#ticket"/></svg><span lang="ru">Экономика показа</span><span lang="en">Show economics</span></p>
+        <h2><span lang="ru">Сколько остаётся<br>после расходов?</span><span lang="en">What remains<br>after costs?</span></h2>
+        <p class="section-lede"><span lang="ru">SoldOuts собирает экономику конкретного показа: билетную выручку, маркетинг, орграсходы и удержания.</span><span lang="en">SoldOuts brings together the finances for a specific show: ticket revenue, marketing, production costs and deductions.</span></p>
+        <p class="section-lede"><span lang="ru">AI показывает итог и помогает увидеть, какая статья сильнее всего влияет на вклад.</span><span lang="en">AI explains the result and helps identify which cost has the biggest effect on contribution.</span></p>
       </div>
-      <div class="sheet">
-        <header><h3 id="sheet-title">План продаж на день</h3><svg class="mark" aria-hidden="true"><use href="#sound"/></svg></header>
-        <dl>
-          <div><dt id="first-label">Открыто к продаже</dt><dd id="first-value">1 000 мест</dd></div>
-          <div><dt id="second-label">Продано билетов</dt><dd id="second-value">740</dd></div>
-        </dl>
-        <label class="range-caption" for="adjust"><span id="adjust-label">До концерта</span><output for="adjust" id="input-value">21 день</output></label>
-        <input type="range" id="adjust" min="1" max="60" value="21">
-        <div class="tear" aria-hidden="true"></div>
-        <div aria-live="polite" aria-atomic="true"><p class="result" id="result">≈ 12,4 билета в день</p><p class="formula" id="formula">Осталось продать 260 билетов за 21 день.</p></div>
-        <div class="sheet-end">
-          <span lang="ru">Условные данные</span><span lang="en">Illustrative data</span>
-          <button class="reset" disabled><svg class="icon" aria-hidden="true"><use href="#reset"/></svg><span lang="ru">Сбросить</span><span lang="en">Reset</span></button>
+      <div class="sheet economics-card">
+        <header><div><p class="economics-tag"><span lang="ru">AI-разбор · условные данные</span><span lang="en">AI analysis · illustrative data</span></p><h3><span lang="ru">Куда уходит выручка</span><span lang="en">Where the revenue goes</span></h3></div><svg class="mark" aria-hidden="true"><use href="#sound"/></svg></header>
+        <div class="economics-revenue"><span><span lang="ru">Билетная выручка</span><span lang="en">Ticket revenue</span></span><strong>1 379 620&nbsp;₽</strong></div>
+        <div class="economics-flow" role="img" aria-label="Из выручки 1 379 620 рублей: маркетинг 851 497, орграсходы 170 000, удержания 179 351, вклад 178 772 рублей." data-en-label="Of 1,379,620 rubles in ticket revenue: 851,497 for marketing, 170,000 in production costs, 179,351 in deductions, and 178,772 contribution.">
+          <span class="flow-marketing" style="width:61.72%"></span><span class="flow-production" style="width:12.32%"></span><span class="flow-withholding" style="width:13%"></span><span class="flow-contribution" style="width:12.96%"></span>
         </div>
+        <dl class="economics-breakdown">
+          <div><dt><i aria-hidden="true"></i><span lang="ru">Маркетинг</span><span lang="en">Marketing</span></dt><dd>−851 497&nbsp;₽</dd></div>
+          <div><dt><i aria-hidden="true"></i><span lang="ru">Орграсходы</span><span lang="en">Production costs</span></dt><dd>−170 000&nbsp;₽</dd></div>
+          <div><dt><i aria-hidden="true"></i><span lang="ru">Удержания</span><span lang="en">Deductions</span></dt><dd>−179 351&nbsp;₽</dd></div>
+        </dl>
+        <div class="economics-result"><div><div class="economics-result-label"><span lang="ru">Остаётся в бизнесе</span><span lang="en">Contribution</span></div><small><span lang="ru">13% билетной выручки</span><span lang="en">13% of ticket revenue</span></small></div><strong>≈178 772&nbsp;₽</strong></div>
+        <p class="economics-insight"><span lang="ru">Маркетинг — крупнейшая статья: около 62% выручки. После всех учтённых расходов и удержаний остаётся примерно 179 тыс. ₽.</span><span lang="en">Marketing is the largest cost at about 62% of revenue. Around ₽179k remains after the listed costs and deductions.</span></p>
+        <p class="economics-footnote"><span lang="ru">Возвраты уже исключены из билетной выручки. Вклад = выручка − маркетинг − орграсходы − удержания.</span><span lang="en">Refunded tickets are already excluded from ticket revenue. Contribution = revenue − marketing − production costs − deductions.</span></p>
       </div>
     </section>
     <section class="shell block split tools" id="capabilities">
@@ -536,8 +562,6 @@
       const $$ = selector => [...document.querySelectorAll(selector)];
       const root = document.documentElement;
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-      const range = $('#adjust');
-      const reset = $('.reset');
       const money = 1379620, capacity = 1000, sold = 740, remaining = capacity - sold;
       const defaults = { pace: 21, romi: 851497, attribution: 520 };
       const values = { ...defaults };
@@ -574,11 +598,6 @@
               '<b>74%</b> of seats are sold. At 9 tickets a day for the next ' + days(n) + ', the pace points to <b>' + forecastFill + '%</b> by showtime. A sellout needs <b>' + rate + ' tickets a day</b>' + paceNote),
             chart: 'pace', chartForecast: forecastFill,
             title: tr('План продаж на день', 'Daily sales target'),
-            first: [tr('Открыто к продаже', 'Seats on sale'), format(capacity)],
-            second: [tr('Продано билетов', 'Tickets sold'), format(sold)],
-            label: tr('До концерта', 'Time to show'), min: 1, max: 60, value: days(n),
-            result: (exact ? '' : '≈ ') + daily,
-            formula: tr('Делим оставшиеся 260 билетов на число дней до концерта.', 'Divide the remaining 260 tickets by the days until the show.')
           };
         },
         romi() {
@@ -591,12 +610,6 @@
             answer: tr('При выручке <b>' + rub(money) + '</b> и расходах на маркетинг <b>' + rub(spend) + '</b> общий ROMI концерта — <b>' + romi + '</b>.',
               'Ticket revenue is <b>' + rub(money) + '</b> against <b>' + rub(spend) + '</b> in marketing spend. Overall event ROMI is <b>' + romi + '</b>.'),
             title: tr('ROMI концерта', 'Event ROMI'),
-            first: [tr('Билетная выручка', 'Ticket revenue'), rub(money)],
-            second: [tr('Выручка / расходы', 'Revenue / spend'), format(ratio, 2) + '×'],
-            label: tr('Маркетинг', 'Marketing spend'), min: 350000, max: 1750000, value: rub(spend),
-            result: romi,
-            formula: tr('Из билетной выручки вычитаем расходы на маркетинг и делим разницу на эти расходы. Это общая оценка по концерту, без разбивки по каналам.',
-              'Subtract marketing spend from ticket revenue, then divide by marketing spend. This is an event-wide measure across all channels.')
           };
         },
         attribution() {
@@ -608,12 +621,6 @@
             answer: tr('Из 740 проданных билетов с каналом связаны <b>' + linked + '</b>. Без источника — <b>' + unknown + '</b>. Их учитываем отдельно.',
               'Of 740 tickets sold, <b>' + linked + '</b> have a known sales channel. We count the <b>' + unknown + '</b> without a source separately.'),
             title: tr('Доля билетов с источником', 'Tickets with a known source'),
-            first: [tr('Продано билетов', 'Tickets sold'), format(sold)],
-            second: [tr('Без источника', 'Unknown source'), format(unknown)],
-            label: tr('С источником', 'Known source'), min: 0, max: sold, value: format(linked),
-            result: share,
-            formula: tr('Делим число билетов с известным источником на все проданные билеты. Источник определяют по меткам, промокодам и правилам для заказов.',
-              'Divide tickets with a known source by all tickets sold. Tags, promo codes and order rules help identify the source.')
           };
         }
       };
@@ -839,26 +846,11 @@
         $('#number').classList.toggle('long', d.number.length >= 5);
         $('#metric').textContent = d.metric;
         paintChat(d, animate);
-        $('#sheet-title').textContent = d.title;
-        for (const key of ['first', 'second']) {
-          $('#' + key + '-label').textContent = d[key][0];
-          $('#' + key + '-value').textContent = d[key][1];
-        }
-        $('#adjust-label').textContent = d.label;
-        $('#input-value').value = d.value;
-        $('#result').textContent = d.result;
-        $('#formula').textContent = d.formula;
-        range.min = d.min;
-        range.max = d.max;
-        range.value = values[mode];
-        range.setAttribute('aria-valuetext', d.value);
-        range.style.setProperty('--value', (values[mode] - d.min) / (d.max - d.min) * 100 + '%');
-        reset.disabled = values[mode] === defaults[mode];
         $$('[data-demo]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.demo === mode)));
         if (animate) {
           reveal();
           if (!reduced.matches && 'animate' in Element.prototype) {
-            for (const element of [$('#dialog'), $('.venue-caption'), $('.result')]) {
+            for (const element of [$('#dialog'), $('.venue-caption')]) {
               element.animate([{ opacity: .2, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], {duration: 280, easing: 'ease-out'});
             }
           }
@@ -893,15 +885,6 @@
         setLanguage(button.dataset.language);
         try { localStorage.setItem('soldout-landing-2.lang', language) } catch {}
       }));
-      range.addEventListener('input', () => {
-        values[mode] = range.valueAsNumber;
-        render();
-      });
-      reset.addEventListener('click', () => {
-        values[mode] = defaults[mode];
-        render();
-        range.focus({ preventScroll: true });
-      });
       lighting();
       try { if (localStorage.getItem('soldout-landing-2.lang') === 'en') language = 'en' } catch {}
       setLanguage(language);
