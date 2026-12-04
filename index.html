@@ -4,13 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#090a0e">
-  <title>SoldOuts — AI-аналитик для концертов</title>
-  <meta name="description" content="Спросите SoldOuts в Telegram о темпе продаж, рекламе и доходах концерта. Посмотрите на примере, как рассчитываются показатели.">
+  <title>SoldOuts — AI-платформа для концертного бизнеса</title>
+  <meta name="description" content="SoldOuts помогает управлять концертным бизнесом: продажи билетов, реклама и экономика показов — в одной платформе с AI-аналитикой в Telegram.">
   <link rel="canonical" href="https://akaalius.github.io/soldout-landing-2/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SoldOuts">
+  <meta property="og:locale" content="ru_RU">
   <meta property="og:url" content="https://akaalius.github.io/soldout-landing-2/">
-  <meta property="og:title" content="SoldOuts — AI-аналитик для концертов">
-  <meta property="og:description" content="Продажи билетов, маркетинг и экономика концертов. Попробуйте интерактивное демо на примере зала на 1 000 мест.">
+  <meta property="og:title" content="SoldOuts — AI-платформа для концертного бизнеса">
+  <meta property="og:description" content="Продажи билетов, темп по городам, рекламные каналы и финансы показов. AI-анализ в Telegram и веб-дашборде.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SoldOuts — AI-платформа для концертного бизнеса">
+  <meta name="twitter:description" content="Продажи билетов, темп по городам, рекламные каналы и финансы показов. AI-анализ в Telegram и веб-дашборде.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23090a0e'/%3E%3Cg stroke='%23f1bd72' stroke-width='4.5' stroke-linecap='round'%3E%3Cpath d='M7 19v4m6-11v15m7-20v26m7-19v13m6-11v5'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -924,12 +929,17 @@
       function setLanguage(next) {
         language = next;
         root.lang = language;
-        document.title = tr('SoldOuts — AI-аналитик для концертов', 'SoldOuts — AI analyst for live shows');
-        const description = tr('Спросите SoldOuts в Telegram о темпе продаж, рекламе и доходах концерта. Посмотрите на примере, как рассчитываются показатели.',
-          'Ask SoldOuts on Telegram about ticket sales, marketing and show finances. Try the interactive demo to explore the calculations.');
+        document.title = tr('SoldOuts — AI-платформа для концертного бизнеса', 'SoldOuts — AI platform for live event businesses');
+        const description = tr('SoldOuts помогает управлять концертным бизнесом: продажи билетов, реклама и экономика показов — в одной платформе с AI-аналитикой в Telegram.',
+          'SoldOuts helps manage a live event business, bringing ticket sales, advertising and show finances together with AI analysis in Telegram.');
+        const socialDescription = tr('Продажи билетов, темп по городам, рекламные каналы и финансы показов. AI-анализ в Telegram и веб-дашборде.',
+          'Ticket sales, pace by city, marketing channels and show finances. AI analysis in Telegram and a web dashboard.');
         $('meta[name="description"]').content = description;
         $('meta[property="og:title"]').content = document.title;
-        $('meta[property="og:description"]').content = description;
+        $('meta[property="og:description"]').content = socialDescription;
+        $('meta[property="og:locale"]').content = language === 'ru' ? 'ru_RU' : 'en_US';
+        $('meta[name="twitter:title"]').content = document.title;
+        $('meta[name="twitter:description"]').content = socialDescription;
         $$('[data-en-label]').forEach(element => {
           if (!element.dataset.ruLabel) element.dataset.ruLabel = element.getAttribute('aria-label');
           element.setAttribute('aria-label', tr(element.dataset.ruLabel, element.dataset.enLabel));
