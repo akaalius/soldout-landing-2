@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#090a0e">
   <title>SoldOuts — AI-платформа для концертного бизнеса</title>
   <meta name="description" content="SoldOuts помогает управлять концертным бизнесом: продажи билетов, реклама и экономика показов — в одной платформе с AI-аналитикой в Telegram.">
-  <link rel="canonical" href="https://akaalius.github.io/soldout-landing-2/">
+  <link rel="canonical" href="https://soldouts.ru/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SoldOuts">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:url" content="https://akaalius.github.io/soldout-landing-2/">
+  <meta property="og:url" content="https://soldouts.ru/">
   <meta property="og:title" content="SoldOuts — AI-платформа для концертного бизнеса">
   <meta property="og:description" content="Продажи билетов, темп по городам, рекламные каналы и финансы показов. AI-анализ в Telegram и на онлайн-платформе SoldOuts.">
-  <meta property="og:image" content="https://akaalius.github.io/soldout-landing-2/assets/og-card.jpg?v=bf2b017">
+  <meta property="og:image" content="https://soldouts.ru/assets/og-card.jpg?v=bf2b017">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SoldOuts — AI-платформа для концертного бизнеса">
   <meta name="twitter:description" content="Продажи билетов, темп по городам, рекламные каналы и финансы показов. AI-анализ в Telegram и на онлайн-платформе SoldOuts.">
-  <meta name="twitter:image" content="https://akaalius.github.io/soldout-landing-2/assets/og-card.jpg?v=bf2b017">
+  <meta name="twitter:image" content="https://soldouts.ru/assets/og-card.jpg?v=bf2b017">
   <meta name="twitter:image:alt" content="SoldOuts — AI-платформа для концертного бизнеса: продажи, маркетинг и экономика концертов.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23090a0e'/%3E%3Cg stroke='%23f1bd72' stroke-width='4.5' stroke-linecap='round'%3E%3Cpath d='M7 19v4m6-11v15m7-20v26m7-19v13m6-11v5'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -148,8 +148,8 @@
     .provider-list h2 { max-width: 16ch }
     .source-logo { font-size: clamp(1.1rem, 1.5vw, 1.375rem); letter-spacing: -.045em; display: inline-flex; gap: 8px; align-items: center; white-space: nowrap; line-height: 1.1; font-weight: 550 }
     .source-logo svg { width: 1.4em; height: 1.4em; flex: none; color: inherit; fill: currentColor }
-    .source-logo.qt { font-weight: 750; letter-spacing: -.06em; font-size: clamp(1.45rem, 1.9vw, 1.8rem) }
-    .source-logo.qt i { font-style: normal; margin-right: -8px; font-weight: 800 }
+    .source-logo.ticketing { font-weight: 550; letter-spacing: -.035em; font-size: clamp(1rem, 1.35vw, 1.25rem) }
+    
     .source-logo.ya { gap: 5px }
     .source-logo.ya b { font-weight: 700 }
     .block { padding-block: clamp(84px, 9vw, 142px) }
@@ -284,7 +284,7 @@
       .provider-list { min-height: 98px; gap: 14px }
       .provider-list h2 { max-width: 13ch }
       .source-logo { font-size: 1rem }
-      .source-logo.qt { font-size: 1.3125rem }
+      .source-logo.ticketing { font-size: 1rem }
       .method .controls { gap: 7px }
       .method .choice { padding-inline: 12px; min-height: 44px }
     }
@@ -353,8 +353,8 @@
       .provider-list h2 { grid-column: 1/-1 }
       .provider-list .source-logo:last-child { grid-column: 1/-1 }
       .source-logo { font-size: 1rem; gap: 5px }
-      .source-logo.qt { font-size: 1.35rem }
-      .source-logo.qt i { margin-right: -5px }
+      .source-logo.ticketing { font-size: 1.05rem }
+      
       .block { padding-block: 60px }
       .split { gap: 32px }
       .eyebrow { margin-bottom: 18px }
@@ -486,7 +486,7 @@
     <section class="providers" id="sources">
       <div class="shell provider-list">
         <h2><span lang="ru">Источники данных</span><span lang="en">Data sources</span></h2>
-        <span class="source-logo qt"><i>Q</i>tickets</span>
+        <span class="source-logo ticketing"><span lang="ru">Билетная система</span><span lang="en">Ticketing system</span></span>
         <span class="source-logo ya"><b><span lang="ru">Яндекс</span><span lang="en">Yandex</span></b> <span lang="ru">Директ</span><span lang="en">Direct</span></span>
         <span class="source-logo">
           <svg aria-label="VK" role="img" viewBox="0 0 32 32"><rect width="32" height="32" rx="9"/><path fill="#090a0e" d="M5 10h3.6c.14 4.9 2.3 7.2 4.1 7.7V10h3.4v4.5c1.8-.2 3.7-2.2 4.4-4.5H24c-.48 2.85-2.65 5-4.18 5.8 1.6.67 4.06 2.57 5.2 6.2h-3.8c-.8-2.4-2.5-4.24-5.1-4.5V22C9.2 22 5.2 17.4 5 10Z"/></svg>
@@ -555,7 +555,7 @@
       <div>
         <details>
           <summary><span lang="ru">Какие данные можно подключить?</span><span lang="en">Which data sources can I connect?</span></summary>
-          <p><span lang="ru">Заказы и показы из Qtickets, расходы из Яндекс Директа и VK Рекламы, трафик из Яндекс Метрики. Наружную рекламу, посевы и другие расходы команда добавляет вручную. Для другой билетной системы проверим возможность интеграции отдельно.</span><span lang="en">Connect Qtickets for orders and shows, Yandex Direct and VK Ads for spend, and Yandex Metrica for traffic. Your team can enter outdoor ads, sponsored posts and other costs manually. We review other ticketing integrations individually.</span></p>
+          <p><span lang="ru">Заказы и показы из билетной системы, расходы из Яндекс Директа и VK Рекламы, трафик из Яндекс Метрики. Наружную рекламу, посевы и другие расходы команда добавляет вручную. Возможность подключения конкретной билетной системы проверим отдельно.</span><span lang="en">Connect your ticketing system for orders and shows, Yandex Direct and VK Ads for spend, and Yandex Metrica for traffic. Your team can enter outdoor ads, sponsored posts and other costs manually. We review integrations with specific ticketing systems individually.</span></p>
         </details>
         <details>
           <summary><span lang="ru">Как SoldOuts определяет источник продажи?</span><span lang="en">How does SoldOuts identify a sales channel?</span></summary>
